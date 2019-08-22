@@ -1,4 +1,4 @@
-Based on NEP, this document summarises the implementation of __torch_function__ protocol for PyTorch APIs.
+Based on NEP 18, this document summarises the implementation of __torch_function__ protocol for PyTorch APIs.
 
 # Background
 
