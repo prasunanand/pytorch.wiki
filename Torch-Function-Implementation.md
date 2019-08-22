@@ -53,6 +53,8 @@ def torch_function_dispatch(dispatcher, module=None, verify=True,
     return decorator
 ```  
 
+# Dispatcher types
+
 # Verify Function Signature
 
 # Codegeneration and injecting it to public API
