@@ -52,7 +52,25 @@ def torch_function_dispatch(dispatcher, module=None, verify=True,
 
     return decorator
 ```  
+
 # Verify Function Signature
+
+# Codegeneration and injecting it to public API
+
+# torch_function_implementation
+
+# DuckTensor example
+
+Thecks if the args supplied and args implemented are same.
+
+# Examples:
+## Implementing torch.gemm routine
+
+## Implementing torch.lu routine
+
+# Tests
+
+# Benchmarks
 
 
 
