@@ -60,7 +60,7 @@ A dispatcher takes a list of args passed and returns them as the members of a tu
 
 For example:
 
-```
+```python
 def gemm_dispatcher(input, mat2, out=None):
     return (input, mat2, out)
 ```
@@ -68,7 +68,7 @@ def gemm_dispatcher(input, mat2, out=None):
 # Verify Function Signature
 
 
-```
+```python
 ArgSpec = collections.namedtuple('ArgSpec', 'args varargs keywords defaults')
 
 def verify_matching_signatures(implementation, dispatcher):
