@@ -161,6 +161,7 @@ def implement_torch_function(
     raise TypeError("no implementation found for '{}' on types that implement "
                     '__torch_function__: {}'
                     .format(func_name, list(map(type, overloaded_args))))
+```
 # DuckTensor example
 
 Thecks if the args supplied and args implemented are same.
