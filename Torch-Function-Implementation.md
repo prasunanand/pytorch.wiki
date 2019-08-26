@@ -14,6 +14,9 @@ Note that the return type would depend on the type of first arg supplied. See NE
 
 Implementing the dispatcher
 
+The dispatcher when used as a decorator around a Torch method treats it differently. It checks if the arguments provided by the dispatcher and those accepted by the Torch method match. Then it exposes it as a public API. 
+
+The implemetation is actually handled by `implement_torch_function`. `implement_torch_function` then checks if the arg has been overloaded with a custom function. If not overloaded use the torch API that is exposed as public else use the implementation provided by the overloaded arg. 
 
 ```python
 def torch_function_dispatch(dispatcher, module=None, verify=True,
@@ -67,6 +70,7 @@ def gemm_dispatcher(input, mat2, out=None):
 
 # Verify Function Signature
 
+`verify_matching_signatures` check if the args passed by the dispatcher are the same as expected by the original implementation in methods provided by the Torch library.
 
 ```python
 ArgSpec = collections.namedtuple('ArgSpec', 'args varargs keywords defaults')
@@ -95,6 +99,8 @@ def verify_matching_signatures(implementation, dispatcher):
 
 # Codegeneration and injecting it to public API
 
+If the signatures match wrapped_func_source generates Python code corresponding to the implementation, compiles it and exposes it as Public API.
+
 ```python
 _wrapped_func_source = textwrap.dedent("""
     @functools.wraps(implementation)
@@ -107,6 +113,9 @@ _wrapped_func_source = textwrap.dedent("""
 
 
 # torch_function_implementation
+
+The 
+
 ```python
 def implement_torch_function(
         implementation, public_api, relevant_args, args, kwargs):
