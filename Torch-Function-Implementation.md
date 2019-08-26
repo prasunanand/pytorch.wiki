@@ -12,7 +12,7 @@ Based on NEP 18, this document summarises the implementation of __torch_function
 4. The code generation checks for overloaded args. This means if the arg supplied has torch_function define and it handles the torch.operator API, it would use that implementation else it falls back to Torch implemetation.
 Note that the return type would depend on the type of first arg supplied. See NEP - 18 for more such details.
 
-Implementing the dispatcher
+# Implementing the dispatcher
 
 The dispatcher when used as a decorator around a Torch method treats it differently. It checks if the arguments provided by the dispatcher and those accepted by the Torch method match. Then it exposes it as a public API. 
 
@@ -154,8 +154,11 @@ Thecks if the args supplied and args implemented are same.
 ## Implementing torch.lu routine
 
 # Tests
-
+The test can be found [here](https://github.com/prasunanand/pytorch/blob/torch_function/test/test_overrides.py) .
 # Benchmarks
+The benchmark code was added in [this commit](https://github.com/prasunanand/pytorch/commit/b68b46bba5b7c7cb740d4d04591f56f4cf75495f). 
+
+# Moving to C++
 
 
 
