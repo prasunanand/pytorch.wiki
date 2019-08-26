@@ -110,34 +110,7 @@ _wrapped_func_source = textwrap.dedent("""
 ```python
 def implement_torch_function(
         implementation, public_api, relevant_args, args, kwargs):
-    """Implement a function with checks for __torch_function__ overrides.
 
-    Arguments
-    ---------
-    implementation : function
-        Function that implements the operation on ``torch.Tensor`` without
-        overrides when called like ``implementation(*args, **kwargs)``.
-    public_api : function
-        Function exposed by the public torch API originally called like
-        ``public_api(*args, **kwargs)`` on which arguments are now being
-        checked.
-    relevant_args : iterable
-        Iterable of arguments to check for __torch_function__ methods.
-    args : tuple
-        Arbitrary positional arguments originally passed into ``public_api``.
-    kwargs : tuple
-        Arbitrary keyword arguments originally passed into ``public_api``.
-
-    Returns
-    -------
-    Result from calling `implementation()` or an `__torch_function__`
-    method, as appropriate.
-
-    Raises
-    ------
-    TypeError : if no implementation is found.
-
-    """
     # Check for __torch_function__ methods.
     types, overloaded_args = get_overloaded_types_and_args(relevant_args)
     # Short-cut for common cases: no overload or only Tensor overload
