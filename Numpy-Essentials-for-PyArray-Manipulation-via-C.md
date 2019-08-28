@@ -1,10 +1,10 @@
 https://github.com/numpy/numpy/blob/dea85807c258ded3f75528cce2a444468de93bc1/numpy/core/include/numpy/ndarraytypes.h
-PyArrayObject_fields
 
-
-typedef PyArrayObject_fields PyArrayObject;
+# PyArrayObject_fields
 
 ```python
+
+typedef PyArrayObject_fields PyArrayObject;
 
 typedef struct _PyArray_Descr {
         PyObject_HEAD
@@ -115,7 +115,8 @@ typedef struct tagPyArrayObject_fields {
 } PyArrayObject_fields;
 ```
 
-#Utilities/ Helpers
+# Utilities/ Helpers
+
 ```python
 #define PyArray_NDIM(obj) (((PyArrayObject_fields *)(obj))->nd)
 #define PyArray_BYTES(obj) (((PyArrayObject_fields *)(obj))->data)
